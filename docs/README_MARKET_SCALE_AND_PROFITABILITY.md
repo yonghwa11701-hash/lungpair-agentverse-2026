@@ -1,7 +1,7 @@
 # 🫁 LungPair: Market Scale, Profitability & B2B Expansion
 ### *Dedicated Standalone Slide Package for Pitch Defense & Investor Q&A*
 
-**Location:** `/Users/yonghwahong/Development/hackathon/agentverse/HACKATHON - 07 11 26 (USE THIS FOR TODAY) /HERE/`  
+**Location:** `docs/`  
 **Also on Desktop:** `LungPair_Market_Scale_and_Profitability_Slide.pdf` and `.pptx`
 
 ---
