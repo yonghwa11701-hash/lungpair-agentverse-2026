@@ -1,8 +1,8 @@
 """LungPair Recorded Run Replay Engine.
 
-Replays a verified live multi-agent execution recorded from Google Gemini APIs
+Replays a live run recorded from Google Gemini APIs
 (orchestrator: gemini-4-argon, research: gemini-3.8-flash, checker: gemini-3.5-flash-lite).
-Guarantees 100% offline pitch and evaluation insurance in case of venue Wi-Fi failure.
+Works offline.
 """
 
 from __future__ import annotations

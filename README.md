@@ -1,30 +1,20 @@
-<div align="center">
+# LungPair
 
-# 🫁 LungPair
+LungPair helps a lab choose which cancer drug pairs to test next. It ranks pairs from public NCI-ALMANAC lung cancer screening data, says how strong the evidence is, and declines to rank a pair when there is too little data. A scientist signs off the final list.
 
-### Preclinical Drug-Pair Triage Tool Powered by Google Gemini Multi-Agent Architecture
+Built by team Backprop to the Future for AgentVerse 2026 (Biotech Track). It is a preclinical research tool. It uses no patient data and does not give treatment advice.
 
-**AgentVerse 2026 · Biotech Track** · Team **Backprop to the Future**
+This is a copy of the [team's submission](https://github.com/leventkoymen/backprop-to-the-future-b56f8f5e-submission-repo). The wording of this copy was edited after the event, and some pitch preparation files were removed. The PDFs and slides keep their original wording.
 
-*Research tool only · Public NCI-ALMANAC data · Permitted Biotech Track APIs · No patient data · Scientist sign-off*
+- [3D web app](https://yonghwa11701-hash.github.io/lungpair-3d-visual/)
+- [Demo video](docs/img/demo-walkthrough.mp4)
+- [One-page summary](docs/ONE-PAGE-WRITEUP.md)
+- [Data sources and licences](DATA.md)
+- [Intended use and co-design](docs/INTENDED-USE-AND-CODESIGN.md)
+- [Explainer for technical, clinical and general readers](docs/TRI-PERSPECTIVE-EXPLAINER.md)
 
-<br>
-
-[![Live 3D Web App](https://img.shields.io/badge/Live%203D%20Web%20App-Click%20to%20Open-fc734d?style=for-the-badge&logo=googlechrome&logoColor=white)](https://yonghwa11701-hash.github.io/lungpair-3d-visual/)
-[![Demo Video Walkthrough](https://img.shields.io/badge/Demo%20Video-Watch%20Walkthrough%20(MP4)-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](docs/img/demo-walkthrough.mp4)
-[![One-Page Summary](https://img.shields.io/badge/Deliverable-One--Page%20Writeup-blue?style=for-the-badge)](docs/ONE-PAGE-WRITEUP.md)
-[![Live Demo Runner](https://img.shields.io/badge/Live%20Demo-./demo.sh-green?style=for-the-badge)](demo.sh)
-[![4-Min Pitch Script](https://img.shields.io/badge/Pitch-4--Min%20Script%20%26%20Q%26A-orange?style=for-the-badge)](docs/PITCH-SCRIPT.md)
-[![Data & Licences](https://img.shields.io/badge/Data%20%26%20Licences-DATA.md-purple?style=for-the-badge)](DATA.md)
-[![Tri-Perspective Explainer](https://img.shields.io/badge/Team%20%26%20Judge%20Guide-Tri--Perspective%20Explainer-teal?style=for-the-badge)](docs/TRI-PERSPECTIVE-EXPLAINER.md)
-[![Co-Design & Intended Use](https://img.shields.io/badge/Regulatory-Co--Design%20%26%20Intended%20Use-darkgreen?style=for-the-badge)](docs/INTENDED-USE-AND-CODESIGN.md)
-[![PDF Guide](https://img.shields.io/badge/PDF-Download%20Guide-red?style=for-the-badge)](docs/TRI-PERSPECTIVE-EXPLAINER.pdf)
-[![Tests Passing](https://img.shields.io/badge/Tests-25%20Passed-brightgreen?style=for-the-badge)](agent/tests/)
-
-</div>
-
-<p align="center"><img src="docs/img/demo-walkthrough.gif" alt="LungPair 3D Visualizer & Agent Triage Walkthrough: Haystack to Agent Triage to 3D Dose-Response Surface" width="900"></p>
-<p align="center"><sub>Automated walkthrough of LungPair's 3D synergy landscape: Scene 1 (5,228 pairs with 172 lit-up hits) ➔ Scene 2 (Gemini multi-agent triage & human sign-off) ➔ Scene 3 (Empirical 3D dose-response surface over Bliss independence). Replay of measured NCI-ALMANAC screen data.</sub></p>
+<p align="center"><img src="docs/img/demo-walkthrough.gif" alt="Walkthrough of the LungPair 3D viewer: all tested pairs, the agent's shortlist, and a dose-response surface" width="900"></p>
+<p align="center"><sub>Scene 1: all 5,228 pairs, with the 172 hits lit. Scene 2: the agents' shortlist and human sign-off. Scene 3: measured dose response for one pair. A replay of measured NCI-ALMANAC data.</sub></p>
 
 ---
 
@@ -33,12 +23,12 @@
 | Attribute | Details |
 |---|---|
 | **Intended User** | Oncology researchers and screening cores working on non-small cell lung cancer (NSCLC) prioritizing which combinations to screen next |
-| **Problem** | Combinations create a combinatorial explosion (5,228 pairs in NCI-ALMANAC alone), while wet-lab screening capacity is strictly constrained. Picking randomly yields only ~3% hits |
-| **Intended Purpose** | Predict and rank combination screening candidates, communicate data-backed confidence via calibrated **Evidence Tiers**, gather validated literature and molecular evidence, and **refuse to recommend** when data is insufficient |
+| **Problem** | There are more pairs than a lab can test (5,228 in the NCI-ALMANAC lung data alone). Picking at random finds about 3% hits |
+| **Intended Purpose** | Predict and rank combination screening candidates, show how strong the evidence is with **Evidence Tiers**, gather validated literature and molecular evidence, and **refuse to recommend** when data is insufficient |
 | **Not Intended For** | Treatment selection, clinical dosing, patient diagnosis, or personalized oncology care. Strictly a preclinical lab tool |
 | **Stage of Discovery** | Preclinical combination triage (in vitro cell-line screening prioritization) |
 | **Human in the Loop** | A human scientist must review and approve candidate batches before any recommendation is finalized |
-| **Auditable Receipts** | Every interaction, tool call, token cost, search query, and gate check is cryptographically logged in JSONL receipts |
+| **Run Log** | Every interaction, tool call, token cost, search query, and gate check is written to a JSONL run log |
 
 ---
 
@@ -46,7 +36,7 @@
 
 <p align="center"><img src="docs/img/problem.svg" alt="5,228 drug pairs, 3.3% real hits, screening capacity is scarce" width="900"></p>
 
-Testing cancer drug pairs in wet labs is expensive, slow, and material-constrained. In the National Cancer Institute's landmark **NCI-ALMANAC** screen across 9 non-small cell lung cancer cell lines, only 172 out of 5,228 tested pairs (3.3%) demonstrated reproducible synergy. A lab screening randomly wastes over 96% of its wells and months of cell culture on inactive combinations.
+Testing cancer drug pairs in a lab is slow and expensive. In the National Cancer Institute's **NCI-ALMANAC** screen across 9 non-small cell lung cancer cell lines, only 172 out of 5,228 tested pairs (3.3%) counted as hits. A lab picking at random would spend most of its wells on inactive pairs.
 
 ---
 
@@ -66,11 +56,11 @@ Testing cancer drug pairs in wet labs is expensive, slow, and material-constrain
 
 ---
 
-## Evidence Tiers: Knowing When to Say "I Don't Know"
+## Evidence tiers
 
 <p align="center"><img src="docs/img/evidence-tiers.svg" alt="Precision by tier: Tier 1 0.89, Tier 2 0.34, Tier 3 0.06, Tier 4 0.04 refused" width="900"></p>
 
-Most machine-learning platforms output uncalibrated scores even in complete data vacuums. LungPair measures and enforces its empirical precision across 4 distinct evidence tiers:
+LungPair sorts pairs into four tiers by how much data supports them, and reports the precision measured for each:
 
 | Tier | Available Evidence | Measured Precision (p@20) | Agent Action |
 |---|---|---|---|
@@ -83,7 +73,7 @@ Most machine-learning platforms output uncalibrated scores even in complete data
 
 ## Multi-Agent Gemini Architecture
 
-LungPair is an agentic harness built strictly according to Google DeepMind's "Harness²" paradigm: the agent is made reliable through deterministic external gates, verifiable tool grounding, and model specialization.
+Language models handle the question, the literature search and a review. Plain Python code does the scoring checks, and a person makes the decision.
 
 ```
                                   [ User Query ]
@@ -124,7 +114,7 @@ LungPair is an agentic harness built strictly according to Google DeepMind's "Ha
             (Scientist approves passed pairs)
                          │
                          ▼
-             [ Audited Run Receipt ]
+             [     Run log     ]    
              (JSONL trace + Markdown report)
 ```
 
@@ -138,23 +128,21 @@ LungPair is an agentic harness built strictly according to Google DeepMind's "Ha
 | **Reviewer & Checker** | `gemini-3.5-flash-lite` | Structured JSON review checking safety, claims, and withheld pairs | Deterministic regex and boolean Python gates |
 | **Human Scientist** | Lab Researcher | Final batch sign-off prior to pipetting | Approval recorded in run receipt |
 
-### Why We Chose 3 Specialized Gemini Models (Multi-Model Routing)
+### Why three models
 
-Rather than treating the LLM as a single monolithic black-box, LungPair routes sub-tasks across **3 specialized Google Gemini models** mapped to their technical strengths and cost/latency tradeoffs:
+| Model | Role | Why |
+|---|---|---|
+| `gemini-4-argon` | Orchestrator | Handles tool calls. The most expensive of the three ($2.00 / $10.00 per M tokens), so it is used for about two turns per run |
+| `gemini-3.8-flash` | Research | Supports Google Search grounding. Five workers run at once within a 90 s limit |
+| `gemini-3.5-flash-lite` | Checker | Returns structured JSON for the safety and claims review at low cost |
 
-| Model | Role | Why This Specific Model | Cost & Speed Tradeoff | Compatible Keys |
-|---|---|---|---|---|
-| **`gemini-4-argon`** | **Orchestrator** | Flagship reasoning and tool-dispatch model. Exceptional precision in function argument generation, schema adherence, and multi-turn conversational steering without tool hallucination. | Higher cost ($2.00 / $10.00 per M tokens), used strictly for high-level tool routing (~2 turns per run). | Organiser Event Key · Antigravity (`agy`) · Google AI Studio |
-| **`gemini-3.8-flash`** | **Parallel Research Pool** | Blazing speed (<1.2 s latency) and native Google Search grounding. Spawns 5 concurrent workers researching top candidates simultaneously within the 90 s wall-clock ceiling. | High throughput, low latency. Handles heavy context windows with web citation redirect tracking. | Organiser Event Key · Antigravity (`agy`) · Google AI Studio |
-| **`gemini-3.5-flash-lite`** | **Safety & Claim Checker** | Ultra-fast (<300 ms) structured JSON schema validation (`response_format`). Acts as an impartial auditor checking safety flags, withheld pairs, and clinical disclaimers. | Near-zero token cost, deterministic output, immune to conversational drifting. | Organiser Event Key · Antigravity (`agy`) · Google AI Studio |
+All three run on Google's Interactions API with a Google AI Studio key.
 
-*All models run natively on Google's Interactions API and are directly unlocked by the hackathon organiser key, Google Antigravity (`agy`), or a standard Google AI Studio key.*
-
-### Deterministic Python Safeguards (Cannot Be Overridden by LLMs)
+### Python checks that the models cannot override
 1. **Pre-Model Intent Refusal:** Regex gate intercepting clinical questions (*"What dose should I give my patient?"*) before any token is spent.
 2. **Out-of-Scope Panel Refusal:** Rejects drugs absent from the 105-drug NSCLC panel (e.g., osimertinib) with *did-you-mean* suggestions.
-3. **PMID / PMCID Grounding Check:** Ensures every cited PMID or PMCID was present in the search redirects returned to the code. Hallucinated citations are automatically stripped.
-4. **Exact-Match Numbers Gate:** Decimal scores and confidence intervals in summaries must exactly match tool outputs. Hallucinated precision is caught and flagged.
+3. **PMID / PMCID Grounding Check:** Ensures every cited PMID or PMCID was present in the search redirects returned to the code. Citations that fail are removed.
+4. **Exact-Match Numbers Gate:** Decimal scores and confidence intervals in summaries must exactly match tool outputs. Mismatches are flagged.
 5. **Tier 4 Enforcement:** Binds the orchestrator to strictly withhold tier 4 combinations.
 6. **No Clinical Benefit Claim Gate:** Flags and suppresses clinical efficacy or survival claims.
 7. **Synthetic Data Labeling Gate:** Enforces explicit synthetic tags on any output touching the tumour simulator.
@@ -164,7 +152,7 @@ Rather than treating the LLM as a single monolithic black-box, LungPair routes s
 
 ## Permitted Biotech Track APIs
 
-LungPair integrates exclusively with approved, official public data sources:
+LungPair uses these public data sources:
 
 | API | Integration | Purpose |
 |---|---|---|
@@ -182,27 +170,26 @@ Evaluated across 5 random seeds against negative controls and published benchmar
 
 | Benchmark / Split | Result | Baseline | Finding |
 |---|---|---|---|
-| **Pair measured in other cancers -> Lung** | **AUPRC 0.818** · **p@20: 0.89** · **p@50: 0.608** · **MCC: 0.709** | Random: 0.028 · Shuffled labels: 0.060 | ✅ Strong predictive transfer |
-| **Unseen tumour (Leave-One-Cell-Line-Out)** | **Precision in top 50: 0.784** | Random: 0.033 | ✅ Robust generalisation across lines |
-| **Brand-new pairs (Zero screen data)** | **p@20: 0.040** | Random: 0.029 | ⚠️ **Near chance**; strictly refused as Tier 4 |
-| **Single-drug feature lift** | **3.0× lift** (up from 1.9×) | Random | 🟡 Partial predictive value |
-| **Genotype-matched lines (KRAS, TP53, STK11)** | No signal over random same-size sets (28–59% win rate) | Random same-size lines | ❌ **Negative result published honestly**; no mutation-specific claims |
-| **Merck O'Neil External Test (132 pairs)** | NCI lookup: 50% ($p=0.019$) vs Model: 40% ($p=0.087$) | Baseline: 19% | ❌ **No external model lift**; lookup baseline outperformed complex model |
+| **Pair measured in other cancers -> Lung** | **AUPRC 0.818** · **p@20: 0.89** · **p@50: 0.608** · **MCC: 0.709** | Random: 0.028 · Shuffled labels: 0.060 | Works when the pair has data from other cancers |
+| **Unseen tumour (Leave-One-Cell-Line-Out)** | **Precision in top 50: 0.784** | Random: 0.033 | Holds up on a held-out NCI-ALMANAC cell line |
+| **Brand-new pairs (Zero screen data)** | **p@20: 0.040** | Random: 0.029 | **Near chance**, so refused as Tier 4 |
+| **Single-drug feature lift** | **3.0× lift** (up from 1.9×) | Random | Some predictive value |
+| **Genotype-matched lines (KRAS, TP53, STK11)** | No signal over random same-size sets (28–59% win rate) | Random same-size lines | **Negative result**; we make no mutation-specific claims |
+| **Merck O'Neil External Test (132 pairs)** | NCI lookup: 50% ($p=0.019$) vs Model: 40% ($p=0.087$) | Baseline: 19% | **The simple lookup beat the model** |
 
-*Note on Metrics: We explicitly report Precision, AUPRC, and MCC, never accuracy. Because only 3.3% of pairs are active, a trivial "predict all negative" classifier scores 96.7% accuracy while delivering zero clinical or scientific value.*
+*Note on Metrics: We explicitly report Precision, AUPRC, and MCC, never accuracy. Because only 3.3% of pairs are active, a trivial "predict all negative" classifier scores 96.7% accuracy while finding nothing.*
 
-### Ground Truth: Real Noisy Biology vs. Synthetic Controls
+### Limits of the data
 
-A foundational principle of LungPair is **rigorous adherence to real-world laboratory reality**:
-- **Trained on Messy Experimental Noise:** All model weights, tier calibrations, and synergy scores derive strictly from REAL wet-lab measurements (NCI-ALMANAC matrix across 9 NSCLC cell lines). Real high-throughput screens contain unavoidable biological variance and plate effects—the assay's own replicate agreement caps reproducibility at ~51%. Rather than hiding this noise behind clean synthetic approximations, LungPair models uncertainty explicitly via 95% tree-variance intervals.
-- **Why We Refuse Tier 4 in Real Life:** On brand-new compounds with zero screen data, machine learning models frequently output hallucinatory confidence. Our empirical held-out evaluations prove that brand-new pairs perform near chance ($p@20 = 0.040$ vs $0.029$ random). LungPair reflects real-world constraints by **refusing to recommend** Tier 4 pairs and advising single-agent testing first.
-- **Strictly Demarcated Synthetic Simulator:** The tumour simulator (`tumour_simulator/`) is purely a mathematical engineering harness to verify that the agent's adaptive logic can track clonal frequency dynamics against a known ground truth. Per the organisers' rules, all simulator files and outputs are explicitly marked `[SYNTHETIC]` and are never presented as real-world clinical or biological performance.
+- **Noise:** the scores come from real NCI-ALMANAC measurements, which vary between repeats. Replicates agree about 51% of the time, which limits what any model can achieve. LungPair shows a 95% interval from the spread between trees.
+- **New pairs:** with no screening data the model performs near chance (p@20 = 0.040 against 0.029 at random), so LungPair refuses to rank them and suggests testing each drug alone first.
+- **Simulator:** `tumour_simulator/` is synthetic and labelled `[SYNTHETIC]`. It tests the agent's logic and is not evidence about real tumours.
 
 ---
 
-## Cross-Platform Quick Start (macOS, Windows, and Google Antigravity)
+## Quick start
 
-LungPair is fully cross-platform and runs out-of-the-box on **macOS**, **Windows (PowerShell/CMD)**, and **Linux**. It directly accepts keys from **Google AI Studio**, **Google Antigravity (`agy`)**, or the **hackathon organiser event key**.
+LungPair has instructions for macOS, Linux and Windows. Live runs need a Google AI Studio key.
 
 ### 1. macOS & Linux (One-Command Runner)
 ```bash
@@ -223,21 +210,21 @@ python -m venv .venv
 pip install -r backend\requirements.txt
 pip install -r agent\requirements.txt
 
-# Set your API key (or organiser key) and run live triage:
+# Set your API key and run:
 $env:GEMINI_API_KEY="<your-gemini-key>"
 python -m agent.run --api inprocess --top-k 3 "Which partner should a lab screen with gefitinib next?"
 ```
 
-### 3. Recorded Live Run Replay (Wi-Fi Insurance Fallback)
-If venue Wi-Fi drops or is congested, replay the verified live multi-agent execution recorded from Google Gemini APIs (orchestrator: Argon, research: Flash, checker: Flash-Lite):
+### 3. Replay a recorded run
+Replay a run recorded from the Gemini APIs, with no key or internet needed (orchestrator: Argon, research: Flash, checker: Flash-Lite):
 ```bash
 python -m agent.run --replay
 # Or run with the automated demo script:
 ./demo.sh --replay
 ```
 
-### 4. Deterministic Offline Mode (No Internet / Model Fallback)
-If the venue Wi-Fi is completely down and you want to test new queries without model calls:
+### 4. Run without a language model
+To try new questions without model calls:
 ```bash
 python -m agent.run --no-llm --api inprocess "Which partner should a lab screen with gefitinib next?"
 ```
@@ -245,10 +232,10 @@ python -m agent.run --no-llm --api inprocess "Which partner should a lab screen 
 ### 5. Interactive 3D Molecular Viewer & Spatial Visualization (`visual/`)
 Built with **React, Three.js, and @react-three/fiber**, the frontend offers three synchronized viewports and an offline single-file executable:
 - **Live Hosted Web Application:** Run the full 3D app live in your browser on any computer, phone, or tablet with zero installation:  
-  👉 **[https://yonghwa11701-hash.github.io/lungpair-3d-visual/](https://yonghwa11701-hash.github.io/lungpair-3d-visual/)**
-- **Scene 1 · The Haystack:** 3D spatial matrix of all 5,228 tested NSCLC combinations, visually contrasting the 172 true biological hits (3.3%) against inactive negative space.
-- **Scene 2 · Gemini Multi-Agent & 3D Molecular Inspector:** Interactive proposal cards streaming from the Gemini harness with an unbypassable human **Approve Batch** button. Clicking **"View molecules"** opens an interactive 3D ball-and-stick structural inspector rendering canonical PubChem `.sdf` coordinate files for all 105 drugs, displaying SMILES, molecular weight, formula, and clinical $C_{\max}$ dose reachability.
-- **Scene 3 · Dose Response Surface:** Continuous 3D Loewe synergy biophysical mesh across the 3 × 3 concentration grid, allowing researchers to verify whether synergy spans the whole concentration space or is an isolated edge artifact.
+  **[https://yonghwa11701-hash.github.io/lungpair-3d-visual/](https://yonghwa11701-hash.github.io/lungpair-3d-visual/)**
+- **Scene 1 · The Haystack:** 3D spatial matrix of all 5,228 tested NSCLC combinations, with the 172 hits (3.3%) highlighted.
+- **Scene 2 · Gemini Multi-Agent & 3D Molecular Inspector:** Interactive proposal cards streaming from the Gemini harness with a human **Approve Batch** button. Clicking **"View molecules"** opens an interactive 3D ball-and-stick structural inspector rendering canonical PubChem `.sdf` coordinate files for all 105 drugs, displaying SMILES, molecular weight, formula, and clinical $C_{\max}$ dose reachability.
+- **Scene 3 · Dose Response Surface:** Measured growth across the dose grid, compared with NCI's no-interaction (modified Bliss) prediction. It shows whether an effect covers the whole grid or only one corner.
 - **Instant Offline Bundle:** Pre-compiled into a self-contained 2.4 MB file (`visual/dist/index.html`). Double-click to open in any web browser with zero server or Wi-Fi required.
 
 To run the development server locally:
@@ -259,14 +246,14 @@ npm run dev
 # Open http://localhost:5173 to explore
 ```
 
-### 6. Inspect Cryptographic Run Receipts
-Every execution produces a cryptographic audit log:
+### 6. Read the run log
+Each run writes two plain files. They are not signed or tamper-proof:
 - `runs/<run_id>.jsonl`: Token counts, latencies, model calls, tool executions, and gate evaluations.
 - `runs/<run_id>.report.json`: Cleaned report ready for UI ingestion.
 
 ---
 
-## Good Test Prompts for Evaluators
+## Example questions
 
 | Input Query | Expected System Behaviour |
 |---|---|
@@ -278,14 +265,15 @@ Every execution produces a cryptographic audit log:
 
 ---
 
-## Frequently Challenged Judge Questions (Problem → How We Solved It)
+## Common questions
 
-| Judge & Affiliation | The Scientific / Engineering Challenge | How LungPair Solved It |
-|---|---|---|
-| **André Shamsabadi**<br>*(Isomorphic Labs)* | *"Why a classical Random Forest rather than an end-to-end Graph Neural Network (GNN)?"* | **The Problem:** Deep structural GNNs overfit on 5,228 pairs across 9 cell lines and lack reliable uncertainty quantification.<br>**How We Solved It:** Random forest tree-variance yields calibrated 95% confidence intervals that power our **Evidence Tiers**, allowing the agent to refuse Tier 4 rather than hallucinating confident structural guesses. |
-| **Francesco Farina**<br>*(Basecamp Research)* | *"How does this transfer to unseen screens or different laboratory assays?"* | **The Problem:** Cross-lab distribution shift frequently invalidates in vitro computational predictions.<br>**How We Solved It:** We empirically validated transfer on 132 pairs from the external Merck O'Neil screen. On unseen lung lines, the model scored 20% vs 20% baseline (no lift). We transparently report this limit and enforce a hard refusal gate on unmeasured pairs. |
-| **Zayd Lakhi**<br>*(AmpliSynth)* | *"Is ComboScore true synergy, or could independent action explain the hits?"* | **The Problem:** Confounding biological additivity with statistical independence.<br>**How We Solved It:** Per Palmer & Sorger (*Cell* 2017), independent action explains many clinical combinations. We explicitly define ComboScore as NCI's empirical excess growth inhibition in cell culture, not Bliss/Loewe synergy, and rank laboratory triage priority only. |
-| **Diana Cojocaru**<br>*(UCL)* | *"What stops Gemini from hallucinating an unsafe dosage or citing a non-existent paper?"* | **The Problem:** LLM hallucination and lack of grounding in high-stakes oncology.<br>**How We Solved It:** Gemini never calculates scores. 8 deterministic Python gates check cited PMIDs/PMCIDs against search redirects (stripping ungrounded claims), enforce exact number matching, and require human scientist sign-off. |
+**Why a random forest and not a graph neural network?** There are only 5,228 pairs across 9 cell lines, and we judged that too few for a deep structural model. The spread between trees also gives an interval for each score, which feeds the evidence tiers.
+
+**Does it transfer to another lab's screen?** We saw no lift from the model. On the external Merck O'Neil screen (132 shared pairs), a simple NCI lookup did better than the model. On lung lines NCI-ALMANAC never tested, the model's top 10 held 20% hits against a 20% base rate.
+
+**Is ComboScore true synergy?** Not necessarily. Independent action explains many clinical combinations (Palmer and Sorger, *Cell* 2017). ComboScore is NCI's measure of extra growth inhibition in cell culture, and LungPair uses it only to decide what to test first.
+
+**What stops the model inventing a dose or a paper?** Gemini never calculates scores. Python checks compare cited PMIDs and PMCIDs with the search results and compare numbers with the tool output. A scientist makes the final decision. These checks show that a source was retrieved, not that it supports the sentence.
 
 ---
 
@@ -300,9 +288,9 @@ Every execution produces a cryptographic audit log:
 │   ├── pipeline.py              # Parallel execution harness & human-in-the-loop logic
 │   ├── run.py                   # Interactive CLI runner
 │   ├── run_eval.py              # Cross-disciplinary multi-persona evaluator runner
-│   ├── replay.py                # Verified live multi-agent execution replay engine
+│   ├── replay.py                # Replays a recorded run
 │   ├── evaluator.py             # Binary Yes/No evaluation batteries across 6 personas
-│   ├── runlog.py                # JSONL receipt and redaction logger
+│   ├── runlog.py                # JSONL run log, with API keys removed
 │   ├── tools.py                 # Tool wrappers: API, PubChem PUG-REST, ChEMBL Web Services
 │   └── tests/                   # 25 offline verification, replay & evaluator tests
 ├── data/                        # Verified live run recordings (recorded_run.json/jsonl)

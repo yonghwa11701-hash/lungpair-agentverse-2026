@@ -140,7 +140,7 @@ QUICK AUDIENCE IDENTIFIER:
 * **Q: "Why did genotype matching on KRAS/TP53 mutations show no predictive lift?"**
   * *Answer:* *"Collinearity across 9 cell lines. A549, NCI-H23, and NCI-H460 co-carry KRAS, STK11, and KEAP1 mutations. Genotype-matched subsets only beat random lines 28–59% of the time. We publish this honest negative result to prove our evaluation does not snoop or cherry-pick data."*
 * **Q: "How does the system ensure Zero Data Retention (ZDR)?"**
-  * *Answer:* *"No patient data ever enters the pipeline. Furthermore, our thread-safe logger (`runlog.py`) runs automated regex redactors on every write, automatically stripping Google (`AIza...`) and Anthropic (`sk-ant...`) API keys before writing cryptographic JSONL receipts to disk."*
+  * *Answer:* *"No patient data ever enters the pipeline. Furthermore, our thread-safe logger (`runlog.py`) runs automated regex redactors on every write, automatically stripping Google (`AIza...`) API keys before writing the JSONL run log to disk."*
 
 ### 4.2 Clinical & Regulatory Scrutiny (Clinicians / NICE / LIHE Judges)
 * **Q: "Is LungPair a Medical Device under UK MDR 2002 or EU MDR 2017/745?"**

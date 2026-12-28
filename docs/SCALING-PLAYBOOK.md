@@ -65,7 +65,7 @@ Can our AI architecture handle enterprise scale without crashing or burning mill
                                     │
                                     ▼
         ┌────────────────────────────────────────────────────────┐
-        │  3. Cryptographic JSONL Receipts Feed Back into Vault  │
+        │  3. JSONL Run Logs Feed Back into the Dataset         │
         └───────────────────────────┬────────────────────────────┘
                                     │
                                     ▼
@@ -76,7 +76,7 @@ Can our AI architecture handle enterprise scale without crashing or burning mill
 ```
 
 1. **Every Assay Enhances the Network:** Currently, 200 pairs sit in Tier 1 (cross-cancer data, 0.89 precision) and 5,028 pairs sit in Tier 2 (untested in lung, 0.34 precision).
-2. **Recursive Data Ingestion:** As partner laboratories run LungPair shortlists, validated hits and dead ends are cryptographically deposited into our model store.
+2. **Recursive Data Ingestion:** As partner laboratories run LungPair shortlists, validated hits and dead ends would be added to the training data.
 3. **Compound Flywheel:** Each year of customer usage converts ~300 Tier 2 pairs into Tier 1 pairs. Within 3 years, LungPair holds the world’s densest validated oncology synergy network, making it impossible for new entrants to compete.
 
 ---
@@ -98,4 +98,4 @@ Can our AI architecture handle enterprise scale without crashing or burning mill
 ---
 
 ## Summary Script for Judges on Scaling (15 Seconds):
-> *"We scale across three distinct horizons: commercially, our beachhead targets 250 academic screening cores ($12.5M SOM) closing in 4–8 weeks out of departmental consumable budgets, expanding to a $132M biopharma SAM. Technically, our Random Forest runs locally in under 5 milliseconds while Gemini context caching keeps query costs under $0.05, sustaining 92% gross margins. And biologically, every wet-lab batch feeds back into our cryptographic audit vault, converting Tier 2 untested pairs into Tier 1 confirmed hits."*
+> *"We scale across three distinct horizons: commercially, our beachhead targets 250 academic screening cores ($12.5M SOM) closing in 4–8 weeks out of departmental consumable budgets, expanding to a $132M biopharma SAM. Technically, our Random Forest runs locally in under 5 milliseconds while Gemini context caching keeps query costs under $0.05, sustaining 92% gross margins. And biologically, every wet-lab batch would feed back into the dataset, converting Tier 2 untested pairs into Tier 1 confirmed hits."*
