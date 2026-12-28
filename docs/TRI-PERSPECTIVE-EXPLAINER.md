@@ -161,7 +161,7 @@ QUICK AUDIENCE IDENTIFIER:
 ### 5.1 Pre-Flight Check (Sunday 08:00 AM)
 1. **Repository Check:** Ensure you are in `YONG GITHUB VERSION` on branch `main` at commit `b72882b` (or later).
    ```bash
-   cd "/Users/yonghwahong/hackathon/agentverse/HACKATHON - 07 11 26 (USE THIS FOR TODAY) /YONG GITHUB VERSION "
+   cd lungpair-agentverse-2026
    git status
    # Must say: "nothing to commit, working tree clean"
    ```
